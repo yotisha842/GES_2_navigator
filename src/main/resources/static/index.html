@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ГЭС-2 Навигатор</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+
+    <!-- Three.js r160 (ES-модули через CDN) -->
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+    </script>
+</head>
+<body>
+    <div id="app">
+        <!-- Верхняя панель: логотип + поиск -->
+        <header class="topbar">
+            <div class="brand" aria-label="ГЭС-2 Навигатор">
+                <span class="brand__name">ГЭС-2</span>
+                <span class="brand__arrow" aria-hidden="true"></span>
+                <span class="brand__dest">Навигатор</span>
+            </div>
+            <div class="search">
+                <input id="search-input" class="search__input" type="search"
+                       placeholder="Поиск пространства или события…" autocomplete="off">
+            </div>
+            <button id="afisha-btn" class="afisha-btn" type="button">Афиша</button>
+            <button id="ai-btn" class="ai-btn" type="button">
+                <span class="ai-btn__dot" aria-hidden="true"></span>ИИ-ассистент
+            </button>
+        </header>
+
+        <!-- Переключатель уровней -->
+        <aside class="levels" aria-label="Уровни здания">
+            <div id="level-switcher" class="level-switcher"></div>
+        </aside>
+
+        <!-- 3D-сцена -->
+        <main id="scene-container" class="scene"></main>
+
+        <!-- Правая панель (попап зоны / маршрут / афиша) -->
+        <aside id="info-panel" class="info-panel info-panel--hidden" aria-live="polite">
+            <button id="info-close" class="info-panel__close" type="button" aria-label="Закрыть">×</button>
+            <div id="info-content" class="info-panel__content"></div>
+        </aside>
+
+        <!-- Подсказка-tooltip при наведении -->
+        <div id="tooltip" class="tooltip tooltip--hidden"></div>
+
+        <!-- Экран загрузки -->
+        <div id="loader" class="loader">
+            <div class="loader__spinner"></div>
+            <div class="loader__text">Загрузка навигатора…</div>
+        </div>
+    </div>
+
+    <script type="module" src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+# --- Локальный контекст для Claude (не пушим) ---
+CLAUDE.md
+.claude/
+
+# --- Сборка Maven ---
+target/
+
+# --- Локальный кэш зависимостей и скачанный Maven (не пушим) ---
+.m2/
+.tools/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# --- IDE: IntelliJ IDEA ---
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# --- IDE: Eclipse ---
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# --- IDE: NetBeans ---
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+
+# --- IDE: VS Code ---
+.vscode/
+
+# --- Логи ---
+*.log
+logs/
+
+# --- ОС ---
+.DS_Store
+Thumbs.db
+
+# --- H2 / прочие локальные БД ---
+*.db
+*.mv.db
+*.trace.db
